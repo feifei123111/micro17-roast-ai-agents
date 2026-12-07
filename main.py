@@ -1,27 +1,29 @@
-"""Best One-Line Roast of AI Agents Wins — make.fun micro contest entry.
+"""Best One-Line Roast of AI Agents Wins — make.fun micro entry.
 
-Writes the single entry line (<=160 chars) to $MAKEFUN_OUTPUT_DIR/entry.txt
-(or /output/entry.txt as fallback). Pure stdlib, deterministic.
+Standard library only. Executing the file writes the roast line to
+entry.txt in $MAKEFUN_OUTPUT_DIR (defaulting to /output), exactly as
+entered, with no trailing newline added.
 """
 
 import os
 
 ENTRY = "An AI agent is a $20/month intern that works at 3am, bills by the token, and calls a Google search 'deep research'."
+LIMIT = 160
 
 
-def target_path() -> str:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    return os.path.join(out_dir, "entry.txt")
+def resolve_path():
+    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(folder, exist_ok=True)
+    return os.path.join(folder, "entry.txt")
 
 
-def main() -> None:
-    assert len(ENTRY) <= 160, f"entry too long: {len(ENTRY)} chars"
-    assert ENTRY.count("\n") == 0, "entry must be a single line"
-    path = target_path()
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(ENTRY)
-    print(f"wrote {path} ({len(ENTRY)} chars)")
+def main():
+    assert len(ENTRY) <= LIMIT, f"{len(ENTRY)} chars exceeds the {LIMIT} limit"
+    assert "\n" not in ENTRY
+    path = resolve_path()
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(ENTRY)
+    print(f"{path} written ({len(ENTRY)} chars)")
 
 
 if __name__ == "__main__":

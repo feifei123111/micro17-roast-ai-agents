@@ -1,1 +1,0 @@
-用户批准把 make.fun 上所有开放中的免费一行梗微赛都交（「都做，不要嫌米小，有一点是一点」）。这场是 Best One-Line Roast of AI Agents Wins： roast 过度吹捧的 AI agent，一行、不超过 160 字符。终选稿不炒幻觉、道歉的老梗，改烤经济学：$20/月实习生、按 token 计费、把谷歌搜索叫“深度研究”。按 make.fun 标准管线提交，回执存档。
